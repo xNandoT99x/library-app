@@ -1,0 +1,74 @@
+<h1>Reading List</h1>
+
+<table mat-table
+       [dataSource]="sortedEntries()"
+       matSort
+       (matSortChange)="sort.set($event)">
+
+
+
+  <ng-container matColumnDef="title">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Title</th>
+    <td mat-cell *matCellDef="let book">{{ book.title }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="author">
+    <th mat-header-cell *matHeaderCellDef>Author</th>
+    <td mat-cell *matCellDef="let book">{{ book.author }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="shelf">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Shelf</th>
+    <td mat-cell *matCellDef="let book">{{ book.shelf }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="rating">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Rating</th>
+    <td mat-cell *matCellDef="let book">{{ book.rating }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="tags">
+    <th mat-header-cell *matHeaderCellDef>Tags</th>
+    <td mat-cell *matCellDef="let book">{{ book.tags.length }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="dateAdded">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Date Added</th>
+    <td mat-cell *matCellDef="let book">
+      {{ book.dateAdded | date: 'mediumDate' }}
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="cover">
+    <th mat-header-cell *matHeaderCellDef>Cover</th>
+    <td mat-cell *matCellDef="let book">
+      <img [appCoverFallback]="book.coverId"
+           alt="Book cover"
+           width="50">
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Actions</th>
+    <td mat-cell *matCellDef="let book">
+
+      <button matIconButton
+              [routerLink]="['/list', book.id, 'edit']"
+              aria-label="Edit book">
+        <mat-icon>edit</mat-icon>
+      </button>
+
+      <button matIconButton
+              appConfirm="Are you sure you want to remove this book?"
+              (confirmed)="removeBook(book.id)"
+              aria-label="Remove book">
+        <mat-icon>delete</mat-icon>
+      </button>
+
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+</table>

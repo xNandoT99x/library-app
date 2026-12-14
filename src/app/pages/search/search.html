@@ -1,0 +1,35 @@
+<mat-card>
+
+  <mat-form-field>
+    <mat-label>Search books</mat-label>
+    <input matInput placeholder="Enter a book title">
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Sort by</mat-label>
+    <mat-select value="relevance">
+      <mat-option value="relevance">Relevance</mat-option>
+      <mat-option value="new">Newest</mat-option>
+      <mat-option value="old">Oldest</mat-option>
+    </mat-select>
+  </mat-form-field>
+  <img mat-card-image [appCoverFallback]="6498519" alt="Book cover">
+
+  <mat-card-header>
+    <mat-card-title>Fantastic Mr Fox</mat-card-title>
+    <mat-card-subtitle>
+      {{ ['Roald Dahl'] | authors }}
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <p>First published: 1970</p>
+    <p>Editions: {{ 85 | number }}</p>
+  </mat-card-content>
+</mat-card>
+<mat-paginator
+  [length]="100"
+  [pageSize]="20"
+  [pageSizeOptions]="[10, 20, 50]"
+  aria-label="Select page of books">
+</mat-paginator>
